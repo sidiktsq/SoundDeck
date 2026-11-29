@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<meta content="mobile_tab" name="shell-type"/>
+<title>SoundDeck - Audio Converter</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#594abb",
+            "primary-container": "#7264d6",
+            "primary-fixed": "#e4dfff",
+            "on-primary-fixed": "#170065",
+            "on-primary-fixed-variant": "#4333a5",
+            "secondary": "#405f8c",
+            "secondary-container": "#accbfe",
+            "tertiary": "#006671",
+            "tertiary-container": "#00818f",
+            "on-tertiary": "#ffffff",
+            "surface": "#f9f9ff",
+            "on-surface": "#121c2c",
+            "on-surface-variant": "#474553",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f1f3ff",
+            "surface-container": "#e8eeff",
+            "surface-container-high": "#dfe8ff",
+            "surface-container-highest": "#dae2fa",
+            "outline": "#787584",
+            "outline-variant": "#c9c4d5"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            display: ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background-color: #f9f9ff;
+        color: #121c2c;
+        font-family: 'Inter', sans-serif;
+      }
+      body {
+        overscroll-behavior-y: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 16px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Fixed Top Header -->
+<header class="fixed top-0 inset-x-0 z-40 pt-safe bg-surface/90 backdrop-blur-xl border-b border-outline-variant/30">
+<div class="h-16 px-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-2xl bg-primary-fixed flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[22px]">graphic_eq</span>
+</div>
+<div class="flex flex-col">
+<span class="font-display font-bold text-[17px] leading-tight text-on-surface">Audio Converter</span>
+<span class="font-display font-bold text-[10px] tracking-wider text-primary uppercase mt-0.5">SOUNDDECK</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Notifications" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-gradient-to-tr from-primary-fixed to-secondary-container flex items-center justify-center text-[10px] font-bold text-primary font-display border border-primary/20 shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-primary">diamond</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Scrollable Content -->
+<main class="flex-1 flex flex-col w-full max-w-md mx-auto pt-20 pb-28 px-4 space-y-4">
+<!-- Audio Engine Banner -->
+<div class="relative overflow-hidden rounded-2xl bg-surface-container-low/80 border border-primary/10 p-4 shadow-sm">
+<div class="flex items-center gap-2 flex-wrap mb-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-fixed text-primary font-display font-bold text-[10px] tracking-wide uppercase">
+          SoundDeck Audio Engine
+        </span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-container text-white font-display font-semibold text-[10px]">
+          v2.4 Core
+        </span>
+</div>
+<p class="font-sans text-[13px] leading-relaxed text-on-surface-variant">
+        Optimize audio specifically for SoundDeck studio requirements — lossless compression, seamless loop tags, and rapid cloud injection.
+      </p>
+</div>
+<!-- Upload Card -->
+<div class="rounded-2xl bg-surface-container-lowest border border-outline-variant/30 p-6 shadow-sm flex flex-col items-center justify-center text-center">
+<div class="w-14 h-14 rounded-2xl bg-primary-fixed/60 text-primary flex items-center justify-center shadow-inner mb-3">
+<span class="material-symbols-outlined text-[30px]">cloud_upload</span>
+</div>
+<h3 class="font-display font-bold text-[16px] text-on-surface">Tap to select audio file</h3>
+<p class="font-sans text-[12px] text-on-surface-variant mt-1 mb-4">
+        Supports .mp3, .wav, .ogg, .flac • Max 50 MB
+      </p>
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-white font-display font-semibold text-[13px] shadow-md shadow-primary/20 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Import Audio File</span>
+</button>
+</div>
+<!-- Target Format Selector -->
+<div class="rounded-2xl bg-surface-container-lowest border border-outline-variant/30 p-4 shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-display font-bold text-[15px] text-on-surface">Target Format</span>
+<span class="font-sans text-[12px] text-primary font-medium">Optimal Engine Sync</span>
+</div>
+<div class="grid grid-cols-3 gap-2.5">
+<!-- OGG (Active) -->
+<button class="flex flex-col items-start p-3 rounded-xl bg-primary-fixed border border-primary/30 text-left transition-all relative">
+<div class="flex items-center justify-between w-full">
+<span class="font-display font-bold text-[15px] text-on-primary-fixed">OGG</span>
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<span class="font-display font-semibold text-[11px] text-primary mt-1">SoundDeck Native</span>
+<span class="font-sans text-[11px] text-on-surface-variant leading-tight mt-0.5">Seamless loop</span>
+</button>
+<!-- MP3 -->
+<button class="flex flex-col items-start p-3 rounded-xl bg-surface-container-low border border-transparent hover:border-outline-variant/50 text-left transition-all">
+<span class="font-display font-bold text-[15px] text-on-surface">MP3</span>
+<span class="font-display font-semibold text-[11px] text-on-surface-variant mt-1">Standard</span>
+<span class="font-sans text-[11px] text-on-surface-variant leading-tight mt-0.5">Compact file</span>
+</button>
+<!-- WAV -->
+<button class="flex flex-col items-start p-3 rounded-xl bg-surface-container-low border border-transparent hover:border-outline-variant/50 text-left transition-all">
+<span class="font-display font-bold text-[15px] text-on-surface">WAV</span>
+<span class="font-display font-semibold text-[11px] text-on-surface-variant mt-1">Lossless</span>
+<span class="font-sans text-[11px] text-on-surface-variant leading-tight mt-0.5">Studio Master</span>
+</button>
+</div>
+</div>
+<!-- Acoustic Specs Card -->
+<div class="rounded-2xl bg-surface-container-lowest border border-outline-variant/30 p-4 shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<span class="font-display font-bold text-[15px] text-on-surface">Acoustic Specs</span>
+<span class="font-display font-bold text-[10px] text-on-surface-variant tracking-wider uppercase">SoundDeck Safe Params</span>
+</div>
+<!-- Bit Rate Slider -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-display font-semibold text-[13px] text-on-surface">Bit Rate</span>
+<span class="font-display font-bold text-[12px] text-primary bg-primary-fixed/60 px-2 py-0.5 rounded-md">192 kbps</span>
+</div>
+<div class="relative flex items-center h-5">
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container rounded-full" style="width: 60%;"></div>
+</div>
+<div class="absolute left-[60%] -translate-x-1/2 w-5 h-5 rounded-full bg-white shadow-md border-2 border-primary flex items-center justify-center"></div>
+</div>
+<div class="flex justify-between font-sans text-[11px] text-on-surface-variant px-0.5">
+<span>96 kbps</span>
+<span>128 kbps</span>
+<span class="text-primary font-semibold">192 (Balanced)</span>
+<span>320 kbps</span>
+</div>
+</div>
+<!-- Sample Rate -->
+<div class="space-y-2 pt-1">
+<span class="font-display font-semibold text-[13px] text-on-surface">Sample Rate</span>
+<div class="grid grid-cols-3 gap-2">
+<button class="py-2 rounded-xl bg-surface-container-low text-on-surface font-display font-semibold text-[12px] hover:bg-surface-container transition-colors text-center">
+            32.0 kHz
+          </button>
+<button class="py-2 rounded-xl bg-primary text-white font-display font-semibold text-[12px] shadow-sm text-center">
+            44.1 kHz
+          </button>
+<button class="py-2 rounded-xl bg-surface-container-low text-on-surface font-display font-semibold text-[12px] hover:bg-surface-container transition-colors text-center">
+            48.0 kHz
+          </button>
+</div>
+</div>
+<!-- Channels & Normalize Volume -->
+<div class="grid grid-cols-2 gap-3 pt-1">
+<!-- Channels -->
+<div class="space-y-1.5">
+<span class="font-display font-semibold text-[13px] text-on-surface">Channels</span>
+<div class="flex bg-surface-container-low rounded-xl p-1 gap-1">
+<button class="flex-1 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-display font-bold text-[11px] shadow-xs text-center">
+              Stereo
+            </button>
+<button class="flex-1 py-1.5 rounded-lg text-on-surface-variant font-display font-medium text-[11px] hover:text-on-surface text-center">
+              Mono
+            </button>
+</div>
+</div>
+<!-- Normalize Volume -->
+<div class="space-y-1.5">
+<span class="font-display font-semibold text-[13px] text-on-surface">Normalize Volume</span>
+<div class="flex items-center justify-between bg-surface-container-low px-3 py-1 rounded-xl h-[36px]">
+<span class="font-sans text-[11px] font-medium text-on-surface-variant">-14 LUFS</span>
+<div class="w-10 h-5 rounded-full bg-primary p-0.5 flex items-center justify-end cursor-pointer">
+<div class="w-4 h-4 rounded-full bg-white shadow-sm"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Convert CTA Button -->
+<div class="pt-2">
+<button class="w-full h-13 py-3.5 rounded-2xl bg-gradient-to-r from-primary via-primary-container to-tertiary text-white font-display font-bold text-[15px] flex items-center justify-center gap-2 shadow-lg shadow-primary/25 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined text-[20px]">auto_fix_high</span>
+<span>Convert &amp; Optimize Audio</span>
+</button>
+</div>
+</main>
+<!-- Bottom Floating Navigation Bar -->
+<nav class="fixed bottom-0 inset-x-0 z-40 pb-safe pointer-events-none">
+<div class="max-w-md mx-auto px-4 pb-2">
+<div class="pointer-events-auto h-16 rounded-full bg-surface-container-lowest/90 backdrop-blur-xl border border-outline-variant/30 shadow-[0_8px_30px_rgb(0,0,0,0.08)] flex items-center justify-around px-2">
+<a class="flex flex-col items-center justify-center w-12 h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-0.5" href="#">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+<span class="font-display text-[9px] font-semibold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center w-12 h-12 rounded-full text-primary bg-primary-fixed/50 transition-all gap-0.5" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">transform</span>
+<span class="font-display text-[9px] font-bold">Convert</span>
+</a>
+<a class="flex flex-col items-center justify-center w-12 h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-0.5" href="#">
+<span class="material-symbols-outlined text-[20px]">library_music</span>
+<span class="font-display text-[9px] font-semibold">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center w-12 h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-0.5" href="#">
+<span class="material-symbols-outlined text-[20px]">cloud_upload</span>
+<span class="font-display text-[9px] font-semibold">Uploads</span>
+</a>
+<a class="flex flex-col items-center justify-center w-12 h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-0.5" href="#">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+<span class="font-display text-[9px] font-semibold">Profile</span>
+</a>
+</div>
+</div>
+</nav>
+</body></html>

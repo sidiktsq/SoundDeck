@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><title>RBLX Audio Studio</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "tertiary": "#006671", "surface-tint": "#5b4dbe", "inverse-surface": "#283042", "on-background": "#121c2c", "on-surface": "#121c2c", "on-tertiary": "#ffffff", "tertiary-fixed": "#97f0ff", "on-tertiary-fixed-variant": "#004f58", "on-tertiary-container": "#f7feff", "surface-variant": "#dae2fa", "on-error": "#ffffff", "on-secondary": "#ffffff", "error": "#ba1a1a", "primary-fixed-dim": "#c7bfff", "secondary-container": "#accbfe", "outline-variant": "#c9c4d5", "surface-container-lowest": "#ffffff", "inverse-primary": "#c7bfff", "surface-container": "#e8eeff", "surface-bright": "#f9f9ff", "on-primary": "#ffffff", "on-secondary-container": "#365581", "on-error-container": "#93000a", "on-secondary-fixed": "#001c3b", "tertiary-fixed-dim": "#6ed5e5", "on-primary-fixed": "#170065", "secondary": "#405f8c", "primary": "#594abb", "on-surface-variant": "#474553", "surface-container-highest": "#dae2fa", "tertiary-container": "#00818f", "surface-dim": "#d1daf1", "on-tertiary-fixed": "#001f24", "on-primary-fixed-variant": "#4333a5", "surface-container-high": "#dfe8ff", "secondary-fixed-dim": "#a9c8fb", "on-primary-container": "#fffbff", "surface-container-low": "#f1f3ff", "primary-container": "#7264d6", "secondary-fixed": "#d5e3ff", "primary-fixed": "#e4dfff", "outline": "#787584", "background": "#f9f9ff", "surface": "#f9f9ff", "on-secondary-fixed-variant": "#274773", "error-container": "#ffdad6", "inverse-on-surface": "#ecf0ff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "gutter-compact": "0.5rem", "space-xl": "2.25rem", "space-xs": "0.25rem", "margin": "1.25rem", "margin-mobile": "1rem", "gutter": "1rem", "space-sm": "0.5rem", "space-md": "1rem", "space-lg": "1.5rem" }, fontFamily: { "headline-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "body-sm": ["Inter"], "body-lg": ["Inter"], "label-sm": ["Plus Jakarta Sans"], "body-md": ["Inter"], "label-md": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "display-lg-mobile": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"] }, fontSize: { "headline-md": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" }], "label-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-sm": ["11px", { "lineHeight": "16px", "fontWeight": "400" }], "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }], "label-sm": ["9px", { "lineHeight": "12px", "letterSpacing": "0.04em", "fontWeight": "700" }], "body-md": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-sm": ["15px", { "lineHeight": "20px", "fontWeight": "600" }], "display-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }] } } } };</script><style>@layer base { html, body { width: 100vw; margin: 0; padding: 0; min-height: 100%; } body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 inset-x-0 z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[20px]">graphic_eq</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface leading-tight">Audio Library</span><span class="font-label-sm text-label-sm text-primary tracking-wider uppercase">SOUNDDECK</span></div></div><div class="flex items-center gap-space-sm"><button aria-label="Notifications" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span></button><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_2px_8px_rgba(89,74,187,0.15)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcImoducQJH3fFM668Rl6RtxUCGmErBPCM0AWaRybJVpyDfbKzYUaSRaHNXbXYPP_RFqxjiH7pSzmJ3-G1mqy2TVyCyMfiI7-6zMHluEYSmmtpaXkr06kcy7akUR6SAHZP-T7Eiho8syXr0OL7r42LhIN5JRZBTQzElMWAG2YvorrrW6r81qlwmmD211AjK8TAod1FCRFFm5d3OebESuP54iWwsDSENNKpGdiXg9s"/></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-28 px-margin-mobile bg-surface"><div class="flex flex-col w-full gap-space-md">
+<!-- Dynamic Ambient Glow Backdrop (Subtle visual aura matching the crystal aesthetic) -->
+<div class="relative w-full overflow-hidden rounded-2xl bg-gradient-to-br from-surface-container via-surface-container-low to-secondary-container/20 p-space-md shadow-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">library_music</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-md text-headline-md text-on-surface truncate">Sound Vault</span>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">0 Assets</span>
+</div>
+</div>
+</div>
+<button aria-label="Upload New Sound" class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary text-on-primary shadow-[0_4px_14px_rgba(89,74,187,0.28)] hover:bg-primary/90 transition-all active:scale-95 flex-shrink-0">
+<span class="material-symbols-outlined text-[16px]">cloud_upload</span>
+<span class="font-label-sm text-label-sm tracking-wide">Import</span>
+</button>
+</div>
+<!-- Search Bar with Refined Crystal Glass Aura -->
+<div class="mt-space-md relative w-full">
+<div class="flex items-center w-full h-12 rounded-xl bg-surface-container-lowest/80 backdrop-blur-md px-3.5 shadow-sm transition-all focus-within:ring-2 focus-within:ring-primary/20">
+<span class="material-symbols-outlined text-outline text-[20px] mr-2.5">search</span>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none" id="audio-search" placeholder="Search tracks, tags, or Asset IDs..." type="text"/>
+<button aria-label="Clear search" class="w-6 h-6 rounded-full flex items-center justify-center text-outline hover:text-on-surface transition-colors" id="search-clear-btn">
+<span class="material-symbols-outlined text-[16px]">cancel</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Horizontal Filter Chips (Frosted Glass Pill Carousel) -->
+<div class="w-full overflow-x-auto no-scrollbar py-0.5 -mx-margin-mobile px-margin-mobile">
+<div class="flex items-center gap-2 whitespace-nowrap">
+<button class="filter-chip active flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-sm transition-all">
+<span>All</span>
+<span class="px-1.5 py-0.2 bg-white/20 rounded-full font-label-sm text-label-sm">0</span>
+</button>
+<button class="filter-chip flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-md text-label-md shadow-sm transition-all">
+<span class="material-symbols-outlined text-[14px]">volume_up</span>
+<span>Sound FX</span>
+<span class="text-outline font-label-sm text-label-sm">0</span>
+</button>
+<button class="filter-chip flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-md text-label-md shadow-sm transition-all">
+<span class="material-symbols-outlined text-[14px]">music_note</span>
+<span>Background Music (BGM)</span>
+<span class="text-outline font-label-sm text-label-sm">0</span>
+</button>
+<button class="filter-chip flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-md text-label-md shadow-sm transition-all">
+<span class="material-symbols-outlined text-[14px]">record_voice_over</span>
+<span>Voice Lines</span>
+<span class="text-outline font-label-sm text-label-sm">0</span>
+</button>
+<button class="filter-chip flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-md text-label-md shadow-sm transition-all">
+<span class="material-symbols-outlined text-[14px]">nature</span>
+<span>Ambience</span>
+<span class="text-outline font-label-sm text-label-sm">0</span>
+</button>
+<button class="filter-chip flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-md text-label-md shadow-sm transition-all">
+<span class="material-symbols-outlined text-[14px]">touch_app</span>
+<span>UI Sounds</span>
+<span class="text-outline font-label-sm text-label-sm">0</span>
+</button>
+</div>
+</div>
+<!-- Sorting & View Controls Bar -->
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Sort by</span>
+<button class="flex items-center gap-1 font-label-md text-label-md text-on-surface hover:text-primary transition-colors py-1 px-1.5 rounded-lg active:bg-surface-container">
+<span>Date Added</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-primary bg-primary-fixed/40 transition-colors" title="List View">
+<span class="material-symbols-outlined text-[18px]">view_agenda</span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:text-on-surface transition-colors" title="Compact Grid">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+</button>
+</div>
+</div>
+<!-- Empty State Component -->
+<div class="flex flex-col items-center justify-center text-center py-12 px-6 rounded-2xl bg-surface-container-lowest/80 backdrop-blur-md shadow-sm">
+<div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined text-[32px]">library_music</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">No audio assets yet</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1.5 max-w-[260px]">Import or convert audio to build your SoundDeck library</p>
+<button class="mt-5 flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-primary text-on-primary shadow-[0_4px_14px_rgba(89,74,187,0.28)] hover:bg-primary/90 transition-all active:scale-95 font-label-lg text-label-lg">
+<span class="material-symbols-outlined text-[18px]">cloud_upload</span>
+<span>Import</span>
+</button>
+</div>
+<!-- Empty State Delight & Fast Action Drawer Banner -->
+<div class="mt-space-sm p-space-md rounded-2xl bg-gradient-to-r from-surface-container-high/70 via-surface-container-lowest to-surface-container-high/70 backdrop-blur-md shadow-sm flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm w-full sm:w-auto">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed/40 flex items-center justify-center text-tertiary flex-shrink-0 shadow-inner">
+<span class="material-symbols-outlined text-[26px]">auto_fix_high</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface">Expand your sound bank</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Upload stems, batch convert to .ogg, or generate Roblox assets.</span>
+</div>
+</div>
+<div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+<button class="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-highest transition-colors font-label-md text-label-md">
+        Batch Convert
+      </button>
+<button class="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-primary text-on-primary shadow-sm hover:bg-primary/90 transition-all font-label-md text-label-md">
+        Upload Sound
+      </button>
+</div>
+</div>
+</div>
+<script>
+  // Simple search clear functionality
+  const searchInput = document.getElementById('audio-search');
+  const clearBtn = document.getElementById('search-clear-btn');
+  if (searchInput && clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchInput.focus();
+    });
+  }
+
+  // Filter chip selection feedback
+  const filterChips = document.querySelectorAll('.filter-chip');
+  filterChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      filterChips.forEach(c => {
+        c.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+        c.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+      });
+      chip.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+      chip.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+    });
+  });
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe pointer-events-none" data-active-classes="text-primary bg-primary-fixed/40"><div class="px-margin-mobile pb-space-sm pt-space-xs"><div class="pointer-events-auto h-16 rounded-full bg-white/70 backdrop-blur-xl shadow-[0_12px_32px_-4px_rgba(89,74,187,0.12)] flex items-center justify-around px-space-xs"><a class="flex flex-col items-center justify-center w-12 h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-[2px]" data-path="home-dashboard" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="font-label-sm text-label-sm">Home</span></a><a class="flex flex-col items-center justify-center w-12 h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-[2px]" data-path="audio-converter" href="#"><span class="material-symbols-outlined text-[20px]">transform</span><span class="font-label-sm text-label-sm">Convert</span></a><a aria-current="page" class="flex flex-col items-center justify-center w-12 h-12 rounded-full transition-all gap-[2px] text-primary bg-primary-fixed/40" data-path="audio-library" href="#"><span class="material-symbols-outlined text-[20px]">library_music</span><span class="font-label-sm text-label-sm">Library</span></a><a class="flex flex-col items-center justify-center w-12 h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-[2px]" data-path="upload-manager" href="#"><span class="material-symbols-outlined text-[20px]">cloud_upload</span><span class="font-label-sm text-label-sm">Uploads</span></a><a class="flex flex-col items-center justify-center w-12 h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-[2px]" data-path="profile-&amp;-settings" href="#"><span class="material-symbols-outlined text-[20px]">tune</span><span class="font-label-sm text-label-sm">Profile</span></a></div></div></nav></body></html>

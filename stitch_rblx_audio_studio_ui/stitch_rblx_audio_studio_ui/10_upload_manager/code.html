@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><title>RBLX Audio Studio</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "tertiary": "#006671", "surface-tint": "#5b4dbe", "inverse-surface": "#283042", "on-background": "#121c2c", "on-surface": "#121c2c", "on-tertiary": "#ffffff", "tertiary-fixed": "#97f0ff", "on-tertiary-fixed-variant": "#004f58", "on-tertiary-container": "#f7feff", "surface-variant": "#dae2fa", "on-error": "#ffffff", "on-secondary": "#ffffff", "error": "#ba1a1a", "primary-fixed-dim": "#c7bfff", "secondary-container": "#accbfe", "outline-variant": "#c9c4d5", "surface-container-lowest": "#ffffff", "inverse-primary": "#c7bfff", "surface-container": "#e8eeff", "surface-bright": "#f9f9ff", "on-primary": "#ffffff", "on-secondary-container": "#365581", "on-error-container": "#93000a", "on-secondary-fixed": "#001c3b", "tertiary-fixed-dim": "#6ed5e5", "on-primary-fixed": "#170065", "secondary": "#405f8c", "primary": "#594abb", "on-surface-variant": "#474553", "surface-container-highest": "#dae2fa", "tertiary-container": "#00818f", "surface-dim": "#d1daf1", "on-tertiary-fixed": "#001f24", "on-primary-fixed-variant": "#4333a5", "surface-container-high": "#dfe8ff", "secondary-fixed-dim": "#a9c8fb", "on-primary-container": "#fffbff", "surface-container-low": "#f1f3ff", "primary-container": "#7264d6", "secondary-fixed": "#d5e3ff", "primary-fixed": "#e4dfff", "outline": "#787584", "background": "#f9f9ff", "surface": "#f9f9ff", "on-secondary-fixed-variant": "#274773", "error-container": "#ffdad6", "inverse-on-surface": "#ecf0ff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "gutter-compact": "0.5rem", "space-xl": "2.25rem", "space-xs": "0.25rem", "margin": "1.25rem", "margin-mobile": "1rem", "gutter": "1rem", "space-sm": "0.5rem", "space-md": "1rem", "space-lg": "1.5rem" }, fontFamily: { "headline-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "body-sm": ["Inter"], "body-lg": ["Inter"], "label-sm": ["Plus Jakarta Sans"], "body-md": ["Inter"], "label-md": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "display-lg-mobile": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"] }, fontSize: { "headline-md": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" }], "label-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-sm": ["11px", { "lineHeight": "16px", "fontWeight": "400" }], "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }], "label-sm": ["9px", { "lineHeight": "12px", "letterSpacing": "0.04em", "fontWeight": "700" }], "body-md": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-sm": ["15px", { "lineHeight": "20px", "fontWeight": "600" }], "display-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }] } } } };</script><style>@layer base { html, body { width: 100vw; margin: 0; padding: 0; min-height: 100%; } body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 inset-x-0 z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[20px]">graphic_eq</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface leading-tight">Upload Manager</span><span class="font-label-sm text-label-sm text-primary tracking-wider uppercase">SOUNDDECK</span></div></div><div class="flex items-center gap-space-sm"><button aria-label="Notifications" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span></button><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_2px_8px_rgba(89,74,187,0.15)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcImoducQJH3fFM668Rl6RtxUCGmErBPCM0AWaRybJVpyDfbKzYUaSRaHNXbXYPP_RFqxjiH7pSzmJ3-G1mqy2TVyCyMfiI7-6zMHluEYSmmtpaXkr06kcy7akUR6SAHZP-T7Eiho8syXr0OL7r42LhIN5JRZBTQzElMWAG2YvorrrW6r81qlwmmD211AjK8TAod1FCRFFm5d3OebESuP54iWwsDSENNKpGdiXg9s"/></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-28 px-margin-mobile bg-surface"><div class="flex flex-col w-full gap-space-md">
+<!-- Status & Quick Stats Glass Ribbon -->
+<div class="flex items-center justify-between px-space-md py-space-sm bg-surface-container-lowest/80 backdrop-blur-md rounded-2xl shadow-sm">
+<div class="flex items-center gap-space-sm">
+<div class="relative flex items-center justify-center w-7 h-7 rounded-full bg-secondary-container/50">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse"></span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface leading-none">Cloud Synced</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Roblox Open Cloud v2 active</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-high/70 px-2.5 py-1 rounded-full text-secondary">
+<span class="material-symbols-outlined text-[16px]">sync_saved_locally</span>
+<span class="font-label-sm text-label-sm">LIVE</span>
+</div>
+</div>
+<!-- Primary Upload Glass Call-to-Action Card -->
+<div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary-fixed/60 via-surface-container-lowest/90 to-tertiary-fixed/30 backdrop-blur-xl p-space-md shadow-md">
+<div class="relative z-10 flex flex-col gap-space-md">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-1 max-w-[70%]">
+<span class="font-headline-md text-headline-md text-on-surface">Publish to SoundDeck Cloud</span>
+<p class="font-body-md text-body-md text-on-surface-variant">Lossless .OGG &amp; .MP3 encoding with auto-metadata injection.</p>
+</div>
+<div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">cloud_upload</span>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full h-12 rounded-full bg-gradient-to-r from-primary via-primary-container to-tertiary text-on-primary flex items-center justify-center gap-space-sm shadow-[0_8px_20px_rgba(89,74,187,0.28)] active:scale-[0.98] transition-transform" id="uploadNewBtn">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span class="font-label-lg text-label-lg tracking-wide uppercase">Upload New Audio</span>
+</button>
+</div>
+</div>
+<!-- Roblox API Upload Quota Card -->
+<div class="flex flex-col gap-2 p-space-md rounded-2xl bg-surface-container-lowest/70 backdrop-blur-lg shadow-sm">
+<div class="flex items-center justify-between text-on-surface">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">data_usage</span>
+<span class="font-headline-sm text-headline-sm">Roblox Cloud API Quota</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">0/20 Used</span>
+</div>
+<!-- Segmented progress bar -->
+<div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden p-[2px] flex gap-1">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container rounded-full" style="width: 0%;"></div>
+<div class="h-full bg-surface-variant rounded-full flex-1"></div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">20 free studio slots remaining</span>
+<span class="font-label-sm text-label-sm text-primary uppercase">Resets in 4 days</span>
+</div>
+</div>
+<!-- Filter Navigation Tabs -->
+<div class="flex items-center justify-between gap-1 p-1 bg-surface-container-high/60 backdrop-blur-md rounded-full shadow-inner">
+<button class="filter-tab active flex-1 py-1.5 px-2 rounded-full font-label-md text-label-md transition-all text-center bg-surface-container-lowest text-primary shadow-sm" data-filter="all">
+      All (0)
+    </button>
+<button class="filter-tab flex-1 py-1.5 px-2 rounded-full font-label-md text-label-md transition-all text-center text-on-surface-variant hover:text-on-surface" data-filter="processing">
+      Processing (0)
+    </button>
+<button class="filter-tab flex-1 py-1.5 px-2 rounded-full font-label-md text-label-md transition-all text-center text-on-surface-variant hover:text-on-surface" data-filter="completed">
+      Completed (0)
+    </button>
+<button class="filter-tab flex-1 py-1.5 px-2 rounded-full font-label-md text-label-md transition-all text-center text-on-surface-variant hover:text-on-surface" data-filter="failed">
+      Failed (0)
+    </button>
+</div>
+<!-- Upload Queue Section -->
+<div class="flex flex-col gap-space-sm" id="queueContainer">
+<div class="flex flex-col items-center justify-center py-space-xl px-space-md rounded-2xl bg-surface-container-lowest/60 backdrop-blur-md text-center gap-space-xs">
+<div class="w-12 h-12 rounded-full bg-surface-container-high/70 flex items-center justify-center text-on-surface-variant mb-1">
+<span class="material-symbols-outlined text-[24px]">cloud_off</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface">No uploads yet</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tap Upload New Audio above to publish your first track.</span>
+</div>
+</div>
+<!-- Bottom Drawer / Sheet Modal for New Upload (Initially Closed / Toggled via JS) -->
+<div class="hidden fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-sm flex flex-col justify-end" id="uploadDrawer">
+<div class="w-full bg-surface-container-lowest rounded-t-3xl p-space-md flex flex-col gap-space-md shadow-2xl animate-in slide-in-from-bottom duration-300">
+<div class="w-12 h-1.5 bg-outline-variant/60 rounded-full mx-auto"></div>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-headline-lg text-headline-lg text-on-surface">Upload Studio Asset</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Configure Roblox Universe permissions</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant" id="closeDrawerBtn">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- File Drop Target -->
+<div class="flex flex-col items-center justify-center p-space-lg rounded-2xl bg-surface-container-low/60 border-2 border-dashed border-outline-variant/40 gap-space-xs text-center cursor-pointer hover:bg-surface-container/40 transition-colors">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary mb-1">
+<span class="material-symbols-outlined text-[28px]">audio_file</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface">Tap to choose audio file</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Supports .MP3, .OGG, .WAV (Max 20MB)</span>
+</div>
+<!-- Metadata Settings -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface">Asset Name</label>
+<input class="w-full px-3 py-2 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/40" placeholder="e.g. Ambient_Space_Station" type="text"/>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-xl">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">Mark as Spatial 3D Sound</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Auto-calculates Roblox RollOffMin/Max</span>
+</div>
+<input checked="" class="w-5 h-5 accent-primary rounded" type="checkbox"/>
+</div>
+<button class="w-full h-12 rounded-full bg-gradient-to-r from-primary to-tertiary text-on-primary font-label-lg text-label-lg uppercase tracking-wider shadow-md" id="startUploadBtn">
+        Start Roblox Ingestion
+      </button>
+</div>
+</div>
+</div>
+<script>
+  // Tab filtering interaction
+  const tabs = document.querySelectorAll('.filter-tab');
+  const items = document.querySelectorAll('.queue-item');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => {
+        t.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+        t.classList.add('text-on-surface-variant');
+      });
+      tab.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+      tab.classList.remove('text-on-surface-variant');
+
+      const filter = tab.getAttribute('data-filter');
+      items.forEach(item => {
+        if (filter === 'all' || item.getAttribute('data-status') === filter) {
+          item.style.display = 'flex';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Modal drawer interaction
+  const drawer = document.getElementById('uploadDrawer');
+  const openBtn = document.getElementById('uploadNewBtn');
+  const closeBtn = document.getElementById('closeDrawerBtn');
+  const startBtn = document.getElementById('startUploadBtn');
+
+  if (openBtn && drawer && closeBtn) {
+    openBtn.addEventListener('click', () => drawer.classList.remove('hidden'));
+    closeBtn.addEventListener('click', () => drawer.classList.add('hidden'));
+    if (startBtn) {
+      startBtn.addEventListener('click', () => {
+        drawer.classList.add('hidden');
+      });
+    }
+  }
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe pointer-events-none" data-active-classes="text-primary bg-primary-fixed/40"><div class="px-margin-mobile pb-space-sm pt-space-xs"><div class="pointer-events-auto h-16 rounded-full bg-white/70 backdrop-blur-xl shadow-[0_12px_32px_-4px_rgba(89,74,187,0.12)] flex items-center justify-around px-space-xs"><a class="flex flex-col items-center justify-center w-12 h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-[2px]" data-path="home-dashboard" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="font-label-sm text-label-sm">Home</span></a><a class="flex flex-col items-center justify-center w-12 h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-[2px]" data-path="audio-converter" href="#"><span class="material-symbols-outlined text-[20px]">transform</span><span class="font-label-sm text-label-sm">Convert</span></a><a class="flex flex-col items-center justify-center w-12 h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-[2px]" data-path="audio-library" href="#"><span class="material-symbols-outlined text-[20px]">library_music</span><span class="font-label-sm text-label-sm">Library</span></a><a aria-current="page" class="flex flex-col items-center justify-center w-12 h-12 rounded-full transition-all gap-[2px] text-primary bg-primary-fixed/40" data-path="upload-manager" href="#"><span class="material-symbols-outlined text-[20px]">cloud_upload</span><span class="font-label-sm text-label-sm">Uploads</span></a><a class="flex flex-col items-center justify-center w-12 h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-[2px]" data-path="profile-&amp;-settings" href="#"><span class="material-symbols-outlined text-[20px]">tune</span><span class="font-label-sm text-label-sm">Profile</span></a></div></div></nav></body></html>
