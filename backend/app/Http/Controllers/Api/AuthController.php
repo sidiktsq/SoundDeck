@@ -244,8 +244,93 @@ class AuthController extends Controller
             ],
         ], 300);
 
-        // Seamless redirect to Flutter Web app
-        return redirect("{$returnTo}/#/login?google_token={$token}");
+        // If return_to is a web app origin, redirect back with token
+        if (!empty($returnTo) && !str_contains($returnTo, 'localhost:50380') && (str_starts_with($returnTo, 'http://') || str_starts_with($returnTo, 'https://'))) {
+            return redirect("{$returnTo}/#/login?google_token={$token}");
+        }
+
+        // Beautiful mobile success landing page
+        return response(<<<HTML
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundDeck - Login Berhasil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 50%, #DDD6FE 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 28px;
+            padding: 36px 28px;
+            text-align: center;
+            max-width: 380px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(89, 74, 187, 0.12);
+        }
+        .icon {
+            width: 72px;
+            height: 72px;
+            background: #ECFDF5;
+            color: #10B981;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin: 0 auto 20px;
+        }
+        h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #1E1B4B;
+            margin-bottom: 8px;
+        }
+        p {
+            font-size: 14px;
+            color: #6B7280;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+        .btn {
+            display: inline-block;
+            background: #594ABB;
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 14px 28px;
+            border-radius: 20px;
+            text-decoration: none;
+            box-shadow: 0 8px 16px rgba(89, 74, 187, 0.3);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon">✓</div>
+        <h2>Login Berhasil!</h2>
+        <p>Akun Google Anda (<strong>{$email}</strong>) telah terhubung. Silakan kembali ke aplikasi <strong>SoundDeck</strong> di HP Anda.</p>
+        <a class="btn" href="javascript:window.close()">Tutup & Kembali</a>
+    </div>
+</body>
+</html>
+HTML
+        , 200)->header('Content-Type', 'text/html');
     }
 
     /**

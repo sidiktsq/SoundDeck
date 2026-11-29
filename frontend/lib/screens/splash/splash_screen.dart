@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/theme/app_colors.dart';
 import '../../providers/auth_provider.dart';
 import '../../widgets/ambient_background.dart';
@@ -23,12 +24,24 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   }
 
   Future<void> _checkNavigation() async {
-    await Future.delayed(const Duration(milliseconds: 2000));
+    // Run authentication check in parallel with splash animation
+    final splashTimer = Future.delayed(const Duration(milliseconds: 1800));
+    final prefs = await SharedPreferences.getInstance();
+    final hasToken = prefs.getString('auth_token') != null;
+    final onboardingDone = prefs.getBool('onboarding_completed') ?? false;
+
+    if (hasToken) {
+      await ref.read(authProvider.notifier).checkAuth();
+    }
+
+    await splashTimer;
     if (!mounted) return;
 
     final authState = ref.read(authProvider);
     if (authState.isAuthenticated) {
       context.go('/home');
+    } else if (onboardingDone) {
+      context.go('/login');
     } else {
       context.go('/onboarding');
     }
