@@ -121,4 +121,39 @@ class ConversionController extends Controller
             'data' => $job,
         ]);
     }
+
+    /**
+     * Download the converted audio file.
+     */
+    public function download(Request $request, int $id)
+    {
+        $job = ConversionJob::with('audioFile')->findOrFail($id);
+
+        $path = $job->output_path ? Storage::disk('public')->path($job->output_path) : null;
+
+        if (! $path || ! file_exists($path)) {
+            // If output file on disk doesn't exist, check source audio file
+            if ($job->audioFile && Storage::disk('public')->exists($job->audioFile->storage_path)) {
+                $path = Storage::disk('public')->path($job->audioFile->storage_path);
+            } else {
+                return response()->json(['error' => 'Converted file not found on disk'], 404);
+            }
+        }
+
+        $baseName = $job->audioFile ? pathinfo($job->audioFile->original_name, PATHINFO_FILENAME) : "converted_audio_{$job->id}";
+        $ext = $job->output_format ?: pathinfo($path, PATHINFO_EXTENSION);
+        $downloadName = "{$baseName}_SoundDeck.{$ext}";
+
+        $mimeType = match (strtolower($ext)) {
+            'ogg' => 'audio/ogg',
+            'mp3' => 'audio/mpeg',
+            'wav' => 'audio/wav',
+            'flac' => 'audio/flac',
+            default => 'application/octet-stream',
+        };
+
+        return response()->download($path, $downloadName, [
+            'Content-Type' => $mimeType,
+        ]);
+    }
 }

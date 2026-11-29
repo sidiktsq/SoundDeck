@@ -199,4 +199,28 @@ class AudioFileController extends Controller
             'Accept-Ranges' => 'bytes',
         ]);
     }
+
+    /**
+     * Download audio file as attachment.
+     */
+    public function download(Request $request, int $id): BinaryFileResponse|JsonResponse
+    {
+        $asset = AudioAsset::with('audioFile')->findOrFail($id);
+
+        if (! $asset->audioFile) {
+            return response()->json(['error' => 'Audio file not found'], 404);
+        }
+
+        $path = Storage::disk('public')->path($asset->audioFile->storage_path);
+
+        if (! file_exists($path)) {
+            return response()->json(['error' => 'Audio file does not exist on disk'], 404);
+        }
+
+        $downloadName = $asset->audioFile->original_name ?: "audio_{$asset->id}." . pathinfo($path, PATHINFO_EXTENSION);
+
+        return response()->download($path, $downloadName, [
+            'Content-Type' => $asset->audioFile->mime_type,
+        ]);
+    }
 }

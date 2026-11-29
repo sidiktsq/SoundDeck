@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:url_launcher/url_launcher.dart';
+import '../../core/constants/api_constants.dart';
 import '../../core/theme/app_colors.dart';
 import '../../models/audio_asset_model.dart';
 import '../../providers/audio_provider.dart';
@@ -47,6 +49,26 @@ class _AudioDetailScreenState extends ConsumerState<AudioDetailScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Copied rbxassetid://${_asset.robloxAssetId}')),
       );
+    }
+  }
+
+  Future<void> _downloadAudio() async {
+    final downloadUrl = '${ApiConstants.baseUrl}/audios/${_asset.id}/download';
+    final uri = Uri.parse(downloadUrl);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        backgroundColor: AppColors.primary,
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        content: Text('Mengunduh ${_asset.title}... Periksa folder Download HP Anda.'),
+      ),
+    );
+    try {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      try {
+        await launchUrl(uri);
+      } catch (_) {}
     }
   }
 
@@ -387,6 +409,31 @@ class _AudioDetailScreenState extends ConsumerState<AudioDetailScreen> {
                       ),
                     ),
                   ],
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // Download Track Button
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: ElevatedButton.icon(
+                  onPressed: _downloadAudio,
+                  icon: const Icon(Icons.file_download_rounded, size: 20),
+                  label: Text(
+                    'Download Audio (${_asset.audioFile?.mimeType.replaceAll('audio/', '').toUpperCase() ?? 'OGG'}) ke HP',
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: Colors.white,
+                    elevation: 3,
+                    shadowColor: AppColors.primary.withOpacity(0.3),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                  ),
                 ),
               ),
               const SizedBox(height: 16),

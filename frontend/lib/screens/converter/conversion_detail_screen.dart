@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:url_launcher/url_launcher.dart';
+import '../../core/constants/api_constants.dart';
 import '../../core/theme/app_colors.dart';
 import '../../models/conversion_job_model.dart';
 import '../../widgets/ambient_background.dart';
@@ -12,6 +14,33 @@ class ConversionDetailScreen extends StatelessWidget {
   final Map<String, dynamic>? conversionData;
 
   const ConversionDetailScreen({super.key, this.conversionData});
+
+  Future<void> _downloadConvertedFile(BuildContext context, ConversionJobModel? job) async {
+    final jobId = job?.id;
+    if (jobId == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('ID file konversi tidak ditemukan')),
+      );
+      return;
+    }
+    final downloadUrl = '${ApiConstants.baseUrl}/conversions/$jobId/download';
+    final uri = Uri.parse(downloadUrl);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        backgroundColor: AppColors.primary,
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        content: Text('Mengunduh file audio ${job?.outputFormat.toUpperCase() ?? 'OGG'}... Periksa folder Download HP Anda.'),
+      ),
+    );
+    try {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      try {
+        await launchUrl(uri);
+      } catch (_) {}
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -239,16 +268,37 @@ class ConversionDetailScreen extends StatelessWidget {
               // Action Buttons
               SizedBox(
                 width: double.infinity,
-                height: 50,
+                height: 52,
                 child: ElevatedButton.icon(
-                  onPressed: () {
-                    context.go('/home');
-                  },
-                  icon: const Icon(Icons.check_circle_outline_rounded, size: 20),
-                  label: const Text('Back to Studio Dashboard'),
+                  onPressed: () => _downloadConvertedFile(context, job),
+                  icon: const Icon(Icons.file_download_rounded, size: 22),
+                  label: Text(
+                    'Download File (${outputFormat}) ke HP',
+                    style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700),
+                  ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
+                    elevation: 4,
+                    shadowColor: AppColors.primary.withOpacity(0.35),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+
+              SizedBox(
+                width: double.infinity,
+                height: 48,
+                child: OutlinedButton.icon(
+                  onPressed: () {
+                    context.go('/home');
+                  },
+                  icon: const Icon(Icons.check_circle_outline_rounded, size: 18),
+                  label: const Text('Back to Studio Dashboard'),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.onSurface,
+                    side: BorderSide(color: AppColors.outline.withOpacity(0.3)),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
                   ),
                 ),

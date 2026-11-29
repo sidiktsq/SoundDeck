@@ -25,8 +25,10 @@ Route::get('/auth/google/redirect', [AuthController::class, 'redirectToGoogle'])
 Route::get('/auth/google/callback', [AuthController::class, 'handleGoogleCallback']);
 Route::get('/auth/google/check', [AuthController::class, 'checkGoogleAuth']);
 
-// Audio Streaming (Accessible with or without bearer in header)
+// Audio Streaming & Downloads (Accessible with or without bearer in header)
 Route::get('/audios/{id}/stream', [AudioFileController::class, 'stream']);
+Route::get('/audios/{id}/download', [AudioFileController::class, 'download']);
+Route::get('/conversions/{id}/download', [ConversionController::class, 'download']);
 
 // Protected Routes
 Route::middleware('auth:sanctum')->group(function () {
