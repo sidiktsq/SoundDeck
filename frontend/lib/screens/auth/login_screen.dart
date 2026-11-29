@@ -80,7 +80,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Future<void> _handleGoogleLogin() async {
     final returnTo = Uri.base.origin;
-    final redirectUrl = 'http://localhost:8000/api/auth/google/redirect?return_to=${Uri.encodeComponent(returnTo)}';
+    final redirectUrl = 'https://sounddeck.alwaysdata.net/api/auth/google/redirect?return_to=${Uri.encodeComponent(returnTo)}';
     final uri = Uri.parse(redirectUrl);
 
     if (kIsWeb) {

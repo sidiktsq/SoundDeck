@@ -3,9 +3,10 @@ class ApiConstants {
   // - Physical Android Phone (Same Wi-Fi): 192.168.1.5:8000
   // - Android Emulator: 10.0.2.2:8000
   // - Web / Desktop: 127.0.0.1:8000
-  static const String baseUrl = 'http://192.168.1.5:8000/api';
-  static const String emulatorBaseUrl = 'http://10.0.2.2:8000/api';
-  static const String desktopBaseUrl = 'http://127.0.0.1:8000/api';
+  // Production (Alwaysdata)
+  static const String baseUrl = 'https://sounddeck.alwaysdata.net/api';
+  static const String emulatorBaseUrl = 'https://sounddeck.alwaysdata.net/api';
+  static const String desktopBaseUrl = 'https://sounddeck.alwaysdata.net/api';
 
   // Auth endpoints
   static const String register = '/register';
