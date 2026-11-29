@@ -10,8 +10,8 @@ void main() {
     expect(find.text('SoundDeck'), findsWidgets);
     expect(find.text('Your Audio Workspace'), findsOneWidget);
 
-    // Fast-forward past the 2-second splash timer
-    await tester.pump(const Duration(seconds: 3));
-    await tester.pumpAndSettle();
+    // Fast-forward past the splash timer
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(seconds: 1));
   });
 }
