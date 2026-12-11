@@ -96,15 +96,31 @@ class SoundDeckApiTest extends TestCase
         $this->assertDatabaseHas('audio_files', ['id' => $audioFileId]);
         $this->assertDatabaseHas('audio_assets', ['id' => $assetId]);
 
-        // 2. Convert audio
+        // 2. Convert audio (Bypass)
         $convertResp = $this->withHeaders($headers)->postJson('/api/conversions', [
             'audio_file_id' => $audioFileId,
             'output_format' => 'ogg',
-            'bitrate' => '192',
+            'speed_factor' => 2.5,
         ]);
 
         $convertResp->assertStatus(201)
-            ->assertJson(['message' => 'Audio conversion completed successfully']);
+            ->assertJson(['message' => 'Bypass conversion completed successfully'])
+            ->assertJsonStructure([
+                'data' => ['id', 'speed_factor', 'playback_speed_normal', 'playback_speed_upbeat'],
+                'bypass_info' => [
+                    'nama_file',
+                    'durasi_asli',
+                    'durasi_bypass',
+                    'ukuran_file',
+                    'faktor_speed_proses',
+                    'sample_rate',
+                    'settingan_roblox_studio' => [
+                        'playback_speed_normal',
+                        'playback_speed_upbeat',
+                        'volume',
+                    ],
+                ],
+            ]);
 
         $this->assertDatabaseHas('conversion_jobs', [
             'audio_file_id' => $audioFileId,

@@ -12,23 +12,21 @@ class ConversionService {
     return data.map((json) => ConversionJobModel.fromJson(json)).toList();
   }
 
+  /// Initiate a Roblox bypass conversion.
+  ///
+  /// [speedFactor] — how much to speed up (1.5x to 4.0x, default 2.5x).
+  /// The backend calculates PlaybackSpeed = 1/speedFactor for Roblox Studio.
   Future<Map<String, dynamic>> convertAudio({
     required int audioFileId,
-    required String outputFormat,
-    String? bitrate,
-    String? sampleRate,
-    String? channels,
-    bool normalize = false,
+    double speedFactor = 2.5,
+    String outputFormat = 'mp3',
   }) async {
     final response = await _client.dio.post(
       ApiConstants.conversions,
       data: {
         'audio_file_id': audioFileId,
+        'speed_factor': speedFactor,
         'output_format': outputFormat,
-        if (bitrate != null) 'bitrate': bitrate,
-        if (sampleRate != null) 'sample_rate': sampleRate,
-        if (channels != null) 'channels': channels,
-        'normalize': normalize,
       },
     );
 
@@ -37,6 +35,7 @@ class ConversionService {
       'converted_asset': response.data['converted_asset'] != null
           ? AudioAssetModel.fromJson(response.data['converted_asset'])
           : null,
+      'bypass_info': response.data['bypass_info'],
     };
   }
 

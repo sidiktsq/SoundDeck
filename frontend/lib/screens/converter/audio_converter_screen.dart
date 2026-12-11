@@ -23,11 +23,8 @@ class _AudioConverterScreenState extends ConsumerState<AudioConverterScreen> {
 
   File? _selectedFile;
   AudioAssetModel? _selectedLibraryAsset;
-  String _targetFormat = 'ogg'; // ogg, mp3, wav
-  double _bitrate = 192; // 96, 128, 192, 320
-  String _sampleRate = '44.1 kHz'; // 32.0, 44.1, 48.0
-  String _channel = 'Stereo'; // Stereo, Mono
-  bool _normalize = true;
+  double _speedFactor = 2.5;
+  String _outputFormat = 'mp3';
   bool _isConverting = false;
 
   Future<void> _pickFile() async {
@@ -45,30 +42,11 @@ class _AudioConverterScreenState extends ConsumerState<AudioConverterScreen> {
   }
 
   Future<void> _startConversion() async {
-    int? audioFileId;
-
-    if (_selectedLibraryAsset != null && _selectedLibraryAsset!.audioFileId != null) {
-      audioFileId = _selectedLibraryAsset!.audioFileId;
-    } else if (_selectedFile != null) {
-      // Upload file first to get an audio_file_id
+    if (_selectedLibraryAsset == null &&
+        _selectedFile == null &&
+        ref.read(audioLibraryProvider).audios.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Uploading audio file for conversion...')),
-      );
-
-      final audioService = ref.read(audioServiceProvider);
-      final uploadedAsset = await audioService.uploadAudio(file: _selectedFile!);
-      audioFileId = uploadedAsset.audioFileId;
-    } else {
-      // Pick first asset from library if available
-      final audios = ref.read(audioLibraryProvider).audios;
-      if (audios.isNotEmpty) {
-        audioFileId = audios.first.audioFileId;
-      }
-    }
-
-    if (audioFileId == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select or upload an audio file to convert')),
+        const SnackBar(content: Text('Pilih file audio terlebih dahulu!')),
       );
       return;
     }
@@ -76,21 +54,42 @@ class _AudioConverterScreenState extends ConsumerState<AudioConverterScreen> {
     setState(() => _isConverting = true);
 
     try {
+      int? audioFileId;
+
+      if (_selectedLibraryAsset != null && _selectedLibraryAsset!.audioFileId != null) {
+        audioFileId = _selectedLibraryAsset!.audioFileId;
+      } else if (_selectedFile != null) {
+        final audioService = ref.read(audioServiceProvider);
+        final uploadedAsset = await audioService.uploadAudio(file: _selectedFile!);
+        audioFileId = uploadedAsset.audioFileId;
+      } else {
+        final audios = ref.read(audioLibraryProvider).audios;
+        if (audios.isNotEmpty) {
+          audioFileId = audios.first.audioFileId;
+        }
+      }
+
+      if (audioFileId == null) {
+        if (!mounted) return;
+        setState(() => _isConverting = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Pilih file audio terlebih dahulu!')),
+        );
+        return;
+      }
+
       final res = await _conversionService.convertAudio(
         audioFileId: audioFileId,
-        outputFormat: _targetFormat,
-        bitrate: '${_bitrate.toInt()} kbps',
-        sampleRate: _sampleRate,
-        channels: _channel,
-        normalize: _normalize,
+        speedFactor: _speedFactor,
+        outputFormat: _outputFormat,
       );
 
+      if (!mounted) return;
       setState(() => _isConverting = false);
       ref.read(audioLibraryProvider.notifier).loadInitialData();
-
-      if (!mounted) return;
       context.push('/conversion-detail', extra: res);
     } catch (e) {
+      if (!mounted) return;
       setState(() => _isConverting = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Conversion failed: $e')),
@@ -105,7 +104,7 @@ class _AudioConverterScreenState extends ConsumerState<AudioConverterScreen> {
     return Column(
       children: [
         const GlassAppBar(
-          title: 'Audio Converter',
+          title: 'Roblox Audio Bypass',
           subtitle: 'SOUNDDECK',
         ),
         Expanded(
@@ -114,13 +113,20 @@ class _AudioConverterScreenState extends ConsumerState<AudioConverterScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Audio Engine Banner
+                // Bypass Info Banner
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: AppColors.surfaceContainerLow.withOpacity(0.85),
+                    gradient: LinearGradient(
+                      colors: [
+                        AppColors.primary.withOpacity(0.08),
+                        AppColors.tertiaryContainer.withOpacity(0.12),
+                      ],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
                     borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: AppColors.primary.withOpacity(0.12)),
+                    border: Border.all(color: AppColors.primary.withOpacity(0.15)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -134,7 +140,7 @@ class _AudioConverterScreenState extends ConsumerState<AudioConverterScreen> {
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
-                              'SOUNDDECK AUDIO ENGINE',
+                              'ROBLOX BYPASS ENGINE',
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 9,
                                 fontWeight: FontWeight.w700,
@@ -163,7 +169,7 @@ class _AudioConverterScreenState extends ConsumerState<AudioConverterScreen> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Optimize audio specifically for SoundDeck studio requirements — lossless compression, seamless loop tags, and rapid cloud injection.',
+                        'Speed up audio agar lolos moderasi Roblox, lalu atur PlaybackSpeed di Roblox Studio supaya terdengar normal.',
                         style: GoogleFonts.inter(
                           fontSize: 12,
                           color: AppColors.onSurfaceVariant,
@@ -189,7 +195,13 @@ class _AudioConverterScreenState extends ConsumerState<AudioConverterScreen> {
                             color: AppColors.primaryFixed.withOpacity(0.6),
                             borderRadius: BorderRadius.circular(18),
                           ),
-                          child: const Icon(Icons.cloud_upload_rounded, color: AppColors.primary, size: 30),
+                          child: Icon(
+                            _selectedFile != null || _selectedLibraryAsset != null
+                                ? Icons.audiotrack_rounded
+                                : Icons.cloud_upload_rounded,
+                            color: AppColors.primary,
+                            size: 30,
+                          ),
                         ),
                         const SizedBox(height: 10),
                         Text(
@@ -197,7 +209,7 @@ class _AudioConverterScreenState extends ConsumerState<AudioConverterScreen> {
                               ? _selectedFile!.path.split(Platform.pathSeparator).last
                               : (_selectedLibraryAsset != null
                                   ? _selectedLibraryAsset!.title
-                                  : 'Tap to select audio file'),
+                                  : 'Tap untuk pilih file audio'),
                           style: GoogleFonts.plusJakartaSans(
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
@@ -228,9 +240,7 @@ class _AudioConverterScreenState extends ConsumerState<AudioConverterScreen> {
                             if (library.audios.isNotEmpty) ...[
                               const SizedBox(width: 8),
                               OutlinedButton.icon(
-                                onPressed: () {
-                                  _showSelectFromLibraryModal();
-                                },
+                                onPressed: _showSelectFromLibraryModal,
                                 icon: const Icon(Icons.library_music_rounded, size: 16),
                                 label: const Text('From Vault'),
                                 style: OutlinedButton.styleFrom(
@@ -248,7 +258,7 @@ class _AudioConverterScreenState extends ConsumerState<AudioConverterScreen> {
                 ),
                 const SizedBox(height: 14),
 
-                // Target Format Selector
+                // Speed Factor Selector
                 GlassCard(
                   borderRadius: 20,
                   padding: const EdgeInsets.all(16),
@@ -259,167 +269,119 @@ class _AudioConverterScreenState extends ConsumerState<AudioConverterScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Target Format',
+                            'Bypass Speed Factor',
                             style: GoogleFonts.plusJakartaSans(
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
                               color: AppColors.onSurface,
                             ),
-                          ),
-                          Text(
-                            'Optimal Engine Sync',
-                            style: GoogleFonts.inter(fontSize: 11, color: AppColors.primary, fontWeight: FontWeight.w500),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      Row(
-                        children: [
-                          _formatOption('ogg', 'OGG', 'SoundDeck Native', 'Seamless loop'),
-                          const SizedBox(width: 8),
-                          _formatOption('mp3', 'MP3', 'Standard', 'Compact file'),
-                          const SizedBox(width: 8),
-                          _formatOption('wav', 'WAV', 'Lossless', 'Studio Master'),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 14),
-
-                // Acoustic Specs
-                GlassCard(
-                  borderRadius: 20,
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'Acoustic Specs',
-                            style: GoogleFonts.plusJakartaSans(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.onSurface,
-                            ),
-                          ),
-                          Text(
-                            'SOUNDDECK SAFE PARAMS',
-                            style: GoogleFonts.plusJakartaSans(
-                              fontSize: 9,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.onSurfaceVariant,
-                              letterSpacing: 0.8,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 14),
-
-                      // Bit Rate Slider
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'Bit Rate',
-                            style: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w600),
                           ),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                             decoration: BoxDecoration(
-                              color: AppColors.primaryFixed.withOpacity(0.6),
-                              borderRadius: BorderRadius.circular(8),
+                              color: AppColors.primaryFixed.withOpacity(0.7),
+                              borderRadius: BorderRadius.circular(10),
                             ),
                             child: Text(
-                              '${_bitrate.toInt()} kbps',
+                              '${_speedFactor}x',
                               style: GoogleFonts.plusJakartaSans(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w800,
                                 color: AppColors.primary,
                               ),
                             ),
                           ),
                         ],
                       ),
-                      Slider(
-                        value: _bitrate,
-                        min: 96,
-                        max: 320,
-                        divisions: 7,
-                        activeColor: AppColors.primary,
-                        inactiveColor: AppColors.surfaceContainerHighest,
-                        onChanged: (val) => setState(() => _bitrate = val),
-                      ),
-                      const SizedBox(height: 8),
-
-                      // Sample Rate Buttons
+                      const SizedBox(height: 6),
                       Text(
-                        'Sample Rate',
-                        style: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w600),
+                        'Semakin tinggi = durasi semakin pendek',
+                        style: GoogleFonts.inter(fontSize: 11, color: AppColors.onSurfaceVariant),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 12),
                       Row(
                         children: [
-                          _sampleRateBtn('32.0 kHz'),
+                          _speedOption(1.5, 'Ringan'),
                           const SizedBox(width: 8),
-                          _sampleRateBtn('44.1 kHz'),
+                          _speedOption(2.0, 'Normal'),
                           const SizedBox(width: 8),
-                          _sampleRateBtn('48.0 kHz'),
+                          _speedOption(2.5, 'Optimal'),
+                          const SizedBox(width: 8),
+                          _speedOption(3.0, 'Cepat'),
                         ],
                       ),
                       const SizedBox(height: 14),
 
-                      // Channels & Normalize Volume
+                      // Roblox Studio preview
+                      Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: AppColors.surfaceContainerLow.withOpacity(0.7),
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: AppColors.primary.withOpacity(0.1)),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Icon(Icons.sports_esports_rounded, size: 14, color: AppColors.primary),
+                                const SizedBox(width: 6),
+                                Text(
+                                  'Preview Settingan Roblox Studio',
+                                  style: GoogleFonts.plusJakartaSans(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.primary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            _robloxSettingRow(
+                              'PlaybackSpeed',
+                              '${(1 / _speedFactor).toStringAsFixed(2)}',
+                              'Tempo Normal',
+                            ),
+                            const SizedBox(height: 4),
+                            _robloxSettingRow(
+                              'PlaybackSpeed',
+                              '${((1 / _speedFactor) + 0.1).toStringAsFixed(2)}',
+                              'Sedikit Upbeat',
+                            ),
+                            const SizedBox(height: 4),
+                            _robloxSettingRow('Volume', '1.2 - 1.4', 'Recommended'),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 14),
+
+                // Output Format Selector
+                GlassCard(
+                  borderRadius: 20,
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Output Format',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.onSurface,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
                       Row(
                         children: [
-                          Expanded(
-                            child: Container(
-                              padding: const EdgeInsets.all(10),
-                              decoration: BoxDecoration(
-                                color: AppColors.surfaceContainerLow.withOpacity(0.7),
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text('Channel', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w500)),
-                                  DropdownButton<String>(
-                                    value: _channel,
-                                    underline: const SizedBox(),
-                                    isDense: true,
-                                    items: ['Stereo', 'Mono']
-                                        .map((c) => DropdownMenuItem(value: c, child: Text(c, style: const TextStyle(fontSize: 12))))
-                                        .toList(),
-                                    onChanged: (v) => setState(() => _channel = v ?? 'Stereo'),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
+                          _formatOption('mp3', 'MP3', 'Standard'),
                           const SizedBox(width: 8),
-                          Expanded(
-                            child: Container(
-                              padding: const EdgeInsets.all(10),
-                              decoration: BoxDecoration(
-                                color: AppColors.surfaceContainerLow.withOpacity(0.7),
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text('Normalize', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w500)),
-                                  Switch(
-                                    value: _normalize,
-                                    activeColor: AppColors.primary,
-                                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                    onChanged: (v) => setState(() => _normalize = v),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
+                          _formatOption('ogg', 'OGG', 'Roblox Native'),
+                          const SizedBox(width: 8),
+                          _formatOption('wav', 'WAV', 'Lossless'),
                         ],
                       ),
                     ],
@@ -450,16 +412,16 @@ class _AudioConverterScreenState extends ConsumerState<AudioConverterScreen> {
                                 child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                               ),
                               SizedBox(width: 12),
-                              Text('Encoding Audio Stem...'),
+                              Text('Memproses Bypass Audio...'),
                             ],
                           )
                         : Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              const Icon(Icons.transform_rounded, size: 20),
+                              const Icon(Icons.bolt_rounded, size: 22),
                               const SizedBox(width: 8),
                               Text(
-                                'Convert to ${_targetFormat.toUpperCase()}',
+                                'Bypass Convert ${_speedFactor}x',
                                 style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700),
                               ),
                             ],
@@ -474,12 +436,54 @@ class _AudioConverterScreenState extends ConsumerState<AudioConverterScreen> {
     );
   }
 
-  Widget _formatOption(String format, String title, String tag, String desc) {
-    final isSelected = _targetFormat == format;
+  Widget _speedOption(double speed, String label) {
+    final isSelected = _speedFactor == speed;
 
     return Expanded(
       child: GestureDetector(
-        onTap: () => setState(() => _targetFormat = format),
+        onTap: () => setState(() => _speedFactor = speed),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          decoration: BoxDecoration(
+            color: isSelected ? AppColors.primary : AppColors.surfaceContainerLow.withOpacity(0.7),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: isSelected ? AppColors.primary : Colors.transparent,
+              width: 1.2,
+            ),
+          ),
+          child: Column(
+            children: [
+              Text(
+                '${speed}x',
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                  color: isSelected ? Colors.white : AppColors.onSurface,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                label,
+                style: GoogleFonts.inter(
+                  fontSize: 9,
+                  fontWeight: FontWeight.w500,
+                  color: isSelected ? Colors.white70 : AppColors.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _formatOption(String format, String title, String subtitle) {
+    final isSelected = _outputFormat == format;
+
+    return Expanded(
+      child: GestureDetector(
+        onTap: () => setState(() => _outputFormat = format),
         child: Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
@@ -491,10 +495,9 @@ class _AudioConverterScreenState extends ConsumerState<AudioConverterScreen> {
             ),
           ),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
                     title,
@@ -504,22 +507,19 @@ class _AudioConverterScreenState extends ConsumerState<AudioConverterScreen> {
                       color: isSelected ? AppColors.onPrimaryFixed : AppColors.onSurface,
                     ),
                   ),
-                  if (isSelected)
-                    const Icon(Icons.check_circle_rounded, size: 16, color: AppColors.primary),
+                  if (isSelected) ...[
+                    const SizedBox(width: 4),
+                    const Icon(Icons.check_circle_rounded, size: 14, color: AppColors.primary),
+                  ],
                 ],
               ),
-              const SizedBox(height: 3),
+              const SizedBox(height: 2),
               Text(
-                tag,
-                style: GoogleFonts.plusJakartaSans(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.primary,
+                subtitle,
+                style: GoogleFonts.inter(
+                  fontSize: 9,
+                  color: isSelected ? AppColors.primary : AppColors.onSurfaceVariant,
                 ),
-              ),
-              Text(
-                desc,
-                style: GoogleFonts.inter(fontSize: 9, color: AppColors.onSurfaceVariant),
               ),
             ],
           ),
@@ -528,29 +528,26 @@ class _AudioConverterScreenState extends ConsumerState<AudioConverterScreen> {
     );
   }
 
-  Widget _sampleRateBtn(String rate) {
-    final isSelected = _sampleRate == rate;
-    return Expanded(
-      child: GestureDetector(
-        onTap: () => setState(() => _sampleRate = rate),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          decoration: BoxDecoration(
-            color: isSelected ? AppColors.primary : AppColors.surfaceContainerLow.withOpacity(0.7),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Center(
-            child: Text(
-              rate,
-              style: GoogleFonts.plusJakartaSans(
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-                color: isSelected ? Colors.white : AppColors.onSurface,
-              ),
-            ),
+  Widget _robloxSettingRow(String key, String value, String desc) {
+    return Row(
+      children: [
+        Text(
+          '• $key: ',
+          style: GoogleFonts.inter(fontSize: 11, color: AppColors.onSurfaceVariant),
+        ),
+        Text(
+          value,
+          style: GoogleFonts.plusJakartaSans(
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
+            color: AppColors.onSurface,
           ),
         ),
-      ),
+        Text(
+          ' ($desc)',
+          style: GoogleFonts.inter(fontSize: 10, color: AppColors.onSurfaceVariant),
+        ),
+      ],
     );
   }
 
